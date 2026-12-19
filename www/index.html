@@ -156,6 +156,8 @@ label.l{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
 .tt div.l2{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--bd);color:var(--mu);gap:10px}
 .tt div.l2 span:last-child{color:var(--tx);font-family:var(--mo);font-size:15px}
 .tt .no span:last-child{text-decoration:line-through;color:var(--mu)}
+.gt{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-bottom:3px;border-bottom:1px solid var(--or);font:600 20px var(--hd);color:var(--or)}
+.gt span{font:500 14px var(--mo);color:var(--tx)}
 .big{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
 .big span{font:600 24px var(--hd)}.big b{font:700 54px/1 var(--hd);color:var(--or)}
 .cmp{height:10px;background:var(--p2);margin:10px 0 6px;overflow:hidden}
@@ -300,7 +302,7 @@ function ico(t,c){return'<svg class="vi '+(c||'')+'" viewBox="0 0 64 32" aria-hi
 function cnt(el,to,f){var from=last[el.id]||0;last[el.id]=to;if(RM||from===to){el.textContent=f(to);return}
  var t0=performance.now(),d=Math.min(1000,350+Math.abs(to-from)/40);(function s(t){var k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=f(Math.round(from+(to-from)*e));if(k<1)requestAnimationFrame(s)})(t0)}
 function grow(){requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelectorAll('[data-w]').forEach(function(b){b.style.width=b.dataset.w+'%'})})})}
-function norm(r){r.estado=r.estado||(r.entregado?'ent':'espera');r.tipo=r.tipo||'auto';r.tel=r.tel||'';r.mo=r.mo||0;['f','a','r'].forEach(function(k){r[k]=r[k]||[]})}
+function norm(r){r.estado=r.estado||(r.entregado?'ent':'espera');r.tipo=r.tipo||'auto';r.tel=r.tel||'';r.mo=r.mo||0;if(r.presFijo==null)r.presFijo=!!(+r.presMonto);['f','a','r'].forEach(function(k){r[k]=r[k]||[]})}
 function adentro(i){var l=A.log.filter(function(x){return x.e===i})[0];return l&&l.t==='in'?l:null}
 /* panel */
 function rPanel(){
@@ -339,19 +341,23 @@ function vHTML(r){var ix=EK.indexOf(r.estado);
  '<div class="bl"><h4>Estado</h4><div class="est" id="est" style="--i:'+ix+';--c:'+ST[r.estado][1]+'"><i class="th"></i>'+EK.map(function(k){return'<button data-est="'+k+'" class="'+(r.estado===k?'on':'')+'">'+ST[k][0]+'</button>'}).join('')+'</div></div>'+
  '<div class="bl"><h4>Vehículo y dueño</h4><div class="tp">'+Object.keys(TP).map(function(k){return'<button data-tipo="'+k+'" class="'+(r.tipo===k?'on':'')+'" aria-label="'+TP[k]+'">'+ico(k)+TP[k]+'</button>'}).join('')+'</div><div class="fl">'+
  fld('Dueño','dueno',r.dueno)+fld('Teléfono','tel',r.tel,'tel')+fld('Modelo','modelo',r.modelo)+fld('Patente','patente',r.patente,'text',' mo')+fld('Recibido','recibido',r.recibido,'datetime-local',' mo')+fld('Entregado','entregado',r.entregado,'datetime-local',' mo')+'</div></div>'+
- '<div class="bl"><h4>Fallas a arreglar</h4><div class="pbx"><div class="bar" style="margin:0 0 6px"><i id="pbf" style="width:'+pf(r)+'%"></i></div><small id="pbt"></small></div><div id="rwf">'+rows('f')+'</div><button class="add" data-add="f">+ Agregar falla</button></div>'+
- '<div class="bl"><h4>Fallas encontradas aparte</h4><div id="rwa">'+rows('a')+'</div><button class="add" data-add="a">+ Agregar falla</button></div>'+
+ '<div class="bl"><h4>Reparaciones pendientes</h4><div class="pbx"><div class="bar" style="margin:0 0 6px"><i id="pbf" style="width:'+pf(r)+'%"></i></div><small id="pbt"></small></div><div id="rwf">'+rows('f')+'</div><button class="add" data-add="f">+ Agregar reparación</button></div>'+
+ '<div class="bl"><h4>Reparaciones adicionales</h4><div id="rwa">'+rows('a')+'</div><button class="add" data-add="a">+ Agregar reparación</button></div>'+
  '<div class="bl"><h4>Repuestos comprados</h4><div id="rwr">'+rows('r')+'</div><button class="add" data-add="r">+ Agregar repuesto</button></div>'+
- '<div class="bl"><h4>Mano de obra y presupuesto</h4><div class="fl" style="margin-top:0">'+fld('Mano de obra','mo',r.mo||'','number',' mo')+fld('Presupuesto estimado','presMonto',r.presMonto||'','number',' mo')+fld('Fecha del presupuesto','presFecha',r.presFecha,'date',' mo')+'</div></div>'+
- '<div class="bl tt"><h4>Totales</h4><div class="l2"><span>Fallas a arreglar</span><span id="tf"></span></div><div class="l2"><span>Fallas aparte</span><span id="ta"></span></div><div class="l2"><span>Mano de obra</span><span id="tm"></span></div><div class="l2"><span>Repuestos del jefe de mecánicos</span><span id="tr"></span></div><div class="l2 no"><span>Repuestos del dueño (no se cobran)</span><span id="td"></span></div><div class="big"><span>Total a cobrar</span><b id="tt"></b></div><div class="cmp"><i id="cmp"></i></div><div class="note" id="cmn"></div></div>'+
+ '<div class="bl"><h4>Mano de obra</h4><div class="fl" style="margin-top:0">'+fld('Monto de mano de obra','mo',r.mo||'','number',' mo')+'</div></div>'+
+ '<div class="bl tt"><h4>Detalle y presupuesto</h4><div id="det"></div><div class="big"><span>Total a cobrar</span><b id="tt"></b></div><div class="l2" style="margin-top:12px"><span id="pel">Presupuesto estimado</span><span id="tp"></span></div><div class="cmp"><i id="cmp"></i></div><div class="note" id="cmn"></div><button class="add" id="pfix" style="margin-top:10px"></button></div>'+
  '<div class="bl"><h4>Historial del dueño con este vehículo</h4><div id="hh"></div></div><button class="del" id="del">Eliminar vehículo</button></div>'}
 function head(){var r=rec();if(!r||!$('mt'))return;$('mt').textContent=r.modelo||'Nuevo vehículo';$('mp').textContent=(r.patente||'S/PATENTE').toUpperCase()}
+function det(r){function ln(g,t){return(g||[]).filter(function(i){return i.d||+i.c}).map(function(i){var dn=t==='r'&&i.dueno;return'<div class="l2'+(dn?' no':'')+'"><span>'+esc(i.d||'Sin descripción')+(dn?' · lo trajo el dueño, no se cobra':'')+'</span><span>'+money(+i.c||0)+'</span></div>'}).join('')}
+ function gr(t,g,k){var rw=ln(g,k);return rw?'<div class="gt"><b>'+t+'</b><span>'+money(k==='r'?sum(g.filter(function(i){return !i.dueno})):sum(g))+'</span></div>'+rw:''}
+ var h=gr('Reparaciones pendientes',r.f,'f')+gr('Reparaciones adicionales',r.a,'a')+gr('Repuestos comprados',r.r,'r');if(+r.mo)h+='<div class="gt"><b>Mano de obra</b><span>'+money(+r.mo)+'</span></div>';
+ return h||'<p class="note" style="margin:0 0 6px">Todavía no cargaste nada. Cada reparación, falla o repuesto va a aparecer acá con su precio.</p>'}
 function updTot(init){var r=rec();if(!r||!$('tt'))return;
- var v={tf:sum(r.f),ta:sum(r.a),tm:+r.mo||0,tr:sum(r.r.filter(function(i){return !i.dueno})),td:sum(r.r.filter(function(i){return i.dueno})),tt:tot(r)},pm=+r.presMonto||0,t=v.tt;
+ var v={tt:tot(r)},t=v.tt,pm=r.presFijo?(+r.presMonto||0):t;v.tp=pm;$('det').innerHTML=det(r);
  for(var k in v){if(init){last[k]=v[k];$(k).textContent=money(v[k])}else cnt($(k),v[k],money)}
- var p=pf(r),nf=r.f.length;$('pbf').style.width=p+'%';$('pbt').textContent=nf?r.f.filter(function(i){return i.ok}).length+' de '+nf+' fallas resueltas':'Cargá las fallas a arreglar para seguir el avance.';
- var c=$('cmp');c.style.width=(pm?Math.min(100,t/pm*100):0)+'%';c.className=t>pm?'o':'';
- $('cmn').textContent=pm?'Presupuesto estimado'+(r.presFecha?' del '+fd(r.presFecha):'')+': '+money(pm)+(t>pm?' · se pasó por '+money(t-pm):' · queda un margen de '+money(pm-t)):'Cargá un presupuesto estimado para compararlo con el total.';
+ var p=pf(r),nf=r.f.length;$('pbf').style.width=p+'%';$('pbt').textContent=nf?r.f.filter(function(i){return i.ok}).length+' de '+nf+' reparaciones resueltas':'Cargá las reparaciones pendientes para seguir el avance.';
+ var c=$('cmp');c.style.width=(r.presFijo&&pm?Math.min(100,t/pm*100):0)+'%';c.className=r.presFijo&&t>pm?'o':'';$('pel').textContent=r.presFijo?'Presupuesto fijado'+(r.presFecha?' el '+fd(r.presFecha):''):'Presupuesto estimado (se va sumando solo)';$('pfix').textContent=r.presFijo?'Volver a sumar automático':'Fijar presupuesto de hoy';
+ $('cmn').textContent=r.presFijo?(t>pm?'Se pasó del presupuesto por '+money(t-pm)+'. Conviene avisarle al dueño.':'Está dentro del presupuesto. Queda un margen de '+money(pm-t)+'.'):'Se suma solo todo lo que cargues, sin los repuestos que trajo el dueño. Cuando le pases el precio al dueño, tocá “Fijar presupuesto” para congelarlo y ver si después se pasa.';
 }
 function hist(){var r=rec(),el=$('hh');if(!el)return;var n=r.dueno.trim().toLowerCase(),m=r.modelo.trim().toLowerCase(),pa=r.patente.trim().toLowerCase();
  var o=V.filter(function(x){return n&&x.id!==r.id&&x.dueno.trim().toLowerCase()===n&&((pa&&x.patente.trim().toLowerCase()===pa)||(m&&x.modelo.trim().toLowerCase()===m))}).sort(function(a,b){return(b.recibido||'')>(a.recibido||'')?1:-1});
@@ -365,7 +371,7 @@ $('dlg').addEventListener('input',function(e){var t=e.target,r=rec();if(!r)retur
  else if(t.dataset.f){r[t.dataset.k][+t.dataset.i][t.dataset.f]=t.type==='checkbox'?t.checked:t.type==='number'?(+t.value||0):t.value}else return;
  sv(K1,V);updTot();refresh()});
 $('dlg').addEventListener('click',function(e){var b=e.target.closest('button'),r=rec();if(!b||!r)return;var d=b.dataset;
- if(b.id==='cl')return closeV();
+ if(b.id==='cl')return closeV();if(b.id==='pfix'){if(r.presFijo){r.presFijo=false}else{r.presFijo=true;r.presMonto=tot(r);r.presFecha=new Date().toISOString().slice(0,10)}sv(K1,V);updTot();return}
  if(d.est){r.estado=d.est;var s=$('est');s.style.setProperty('--i',EK.indexOf(d.est));s.style.setProperty('--c',ST[d.est][1]);s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
   if(d.est==='ent'&&!r.entregado){r.entregado=nowL();$('dlg').querySelector('[data-p=entregado]').value=r.entregado}sv(K1,V);refresh()}
  else if(d.tipo){r.tipo=d.tipo;$('dlg').querySelectorAll('[data-tipo]').forEach(function(x){x.classList.toggle('on',x===b)});$('mi').firstElementChild.setAttribute('href','#t-'+d.tipo);sv(K1,V);refresh()}
