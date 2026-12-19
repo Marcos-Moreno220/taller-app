@@ -158,6 +158,7 @@ label.l{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
 .tt .no span:last-child{text-decoration:line-through;color:var(--mu)}
 .gt{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-bottom:3px;border-bottom:1px solid var(--or);font:600 20px var(--hd);color:var(--or)}
 .gt span{font:500 14px var(--mo);color:var(--tx)}
+.gt.mo2{background:rgba(255,255,255,.05);padding:7px 10px;border-bottom:0;border-left:3px solid var(--or);color:var(--tx);margin-top:16px}
 .big{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px}
 .big span{font:600 24px var(--hd)}.big b{font:700 54px/1 var(--hd);color:var(--or)}
 .cmp{height:10px;background:var(--p2);margin:10px 0 6px;overflow:hidden}
@@ -294,7 +295,8 @@ function fd(s){if(!s)return'';var p=s.split('-');return p[2]+'/'+p[1]+'/'+p[0].s
 function fts(s){return new Date(s).toLocaleString('es-AR',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}
 function nowL(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)}
 function sum(a){return(a||[]).reduce(function(t,i){return t+(+i.c||0)},0)}
-function tot(r){return sum(r.f)+sum(r.a)+(+r.mo||0)+sum(r.r.filter(function(i){return !i.dueno}))}
+function manoObra(r){return sum(r.f)+sum(r.a.filter(function(i){return i.hace!==false}))}
+function tot(r){return manoObra(r)+sum(r.r.filter(function(i){return !i.dueno}))}
 function pf(r){var n=r.f.length;return n?Math.round(r.f.filter(function(i){return i.ok}).length/n*100):0}
 function prog(r){return(r.estado==='listo'||r.estado==='ent')?100:pf(r)}
 function rec(){return V.find(function(r){return r.id===cur})}
@@ -331,26 +333,26 @@ function rVeh(an){
 }
 /* modal vehículo */
 function rows(k){var r=rec(),ch=k==='r';return r[k].map(function(i,n){var a='data-k="'+k+'" data-i="'+n+'"';
- return'<div class="it'+(ch?' rp':k==='f'?' fk':'')+'">'+(k==='f'?'<label class="ck"><input type="checkbox" '+a+' data-f="ok"'+(i.ok?' checked':'')+' aria-label="Resuelta"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>':'')+
+ return'<div class="it'+(ch||k==='a'?' rp':k==='f'?' fk':'')+'">'+(k==='f'?'<label class="ck"><input type="checkbox" '+a+' data-f="ok"'+(i.ok?' checked':'')+' aria-label="Resuelta"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></label>':'')+
  '<input class="in2" type="text" '+a+' data-f="d" value="'+esc(i.d)+'" placeholder="'+(ch?'Repuesto':'Descripción')+'" aria-label="Descripción"><input class="in2 mo" type="number" min="0" inputmode="numeric" '+a+' data-f="c" value="'+(i.c||'')+'" placeholder="$ costo" aria-label="Costo">'+
  (ch?'<label class="sw" title="Quién lo compró"><input type="checkbox" '+a+' data-f="dueno"'+(i.dueno?' checked':'')+' aria-label="Lo compró el dueño"><b>Jefe</b><b>Dueño</b></label>':'')+
- '<button class="dl" data-del="'+k+'" data-i="'+n+'" aria-label="Quitar">✕</button></div>'}).join('')}
+ (k==='a'?'<label class="sw" title="¿Se decide hacer esta reparación?"><input type="checkbox" '+a+' data-f="hace"'+(i.hace!==false?' checked':'')+' aria-label="Se hace"><b>No</b><b>Se hace</b></label>':'')+'<button class="dl" data-del="'+k+'" data-i="'+n+'" aria-label="Quitar">✕</button></div>'}).join('')}
 function fld(l,p,v,t,c){return'<div><label class="l">'+l+'</label><input class="in2'+(c||'')+'" type="'+(t||'text')+'" data-p="'+p+'" value="'+esc(v)+'"></div>'}
 function vHTML(r){var ix=EK.indexOf(r.estado);
  return'<div class="mh">'+ico(r.tipo,'big').replace('<svg','<svg id="mi"')+'<div><span class="plate" id="mp"></span><h2 id="mt"></h2></div><button class="x" id="cl" aria-label="Cerrar">✕</button></div><div class="mb">'+
  '<div class="bl"><h4>Estado</h4><div class="est" id="est" style="--i:'+ix+';--c:'+ST[r.estado][1]+'"><i class="th"></i>'+EK.map(function(k){return'<button data-est="'+k+'" class="'+(r.estado===k?'on':'')+'">'+ST[k][0]+'</button>'}).join('')+'</div></div>'+
  '<div class="bl"><h4>Vehículo y dueño</h4><div class="tp">'+Object.keys(TP).map(function(k){return'<button data-tipo="'+k+'" class="'+(r.tipo===k?'on':'')+'" aria-label="'+TP[k]+'">'+ico(k)+TP[k]+'</button>'}).join('')+'</div><div class="fl">'+
  fld('Dueño','dueno',r.dueno)+fld('Teléfono','tel',r.tel,'tel')+fld('Modelo','modelo',r.modelo)+fld('Patente','patente',r.patente,'text',' mo')+fld('Recibido','recibido',r.recibido,'datetime-local',' mo')+fld('Entregado','entregado',r.entregado,'datetime-local',' mo')+'</div></div>'+
- '<div class="bl"><h4>Reparaciones pendientes</h4><div class="pbx"><div class="bar" style="margin:0 0 6px"><i id="pbf" style="width:'+pf(r)+'%"></i></div><small id="pbt"></small></div><div id="rwf">'+rows('f')+'</div><button class="add" data-add="f">+ Agregar reparación</button></div>'+
- '<div class="bl"><h4>Reparaciones adicionales</h4><div id="rwa">'+rows('a')+'</div><button class="add" data-add="a">+ Agregar reparación</button></div>'+
+ '<div class="bl"><h4>Reparaciones pendientes</h4><p class="note" style="margin:-6px 0 10px">El costo es lo que cobra el mecánico por hacer la reparación (mano de obra).</p><div class="pbx"><div class="bar" style="margin:0 0 6px"><i id="pbf" style="width:'+pf(r)+'%"></i></div><small id="pbt"></small></div><div id="rwf">'+rows('f')+'</div><button class="add" data-add="f">+ Agregar reparación</button></div>'+
+ '<div class="bl"><h4>Reparaciones adicionales</h4><p class="note" style="margin:-6px 0 10px">Se suman a la mano de obra solo si dejás activado “Se hace”.</p><div id="rwa">'+rows('a')+'</div><button class="add" data-add="a">+ Agregar reparación</button></div>'+
  '<div class="bl"><h4>Repuestos comprados</h4><div id="rwr">'+rows('r')+'</div><button class="add" data-add="r">+ Agregar repuesto</button></div>'+
- '<div class="bl"><h4>Mano de obra</h4><div class="fl" style="margin-top:0">'+fld('Monto de mano de obra','mo',r.mo||'','number',' mo')+'</div></div>'+
+ 
  '<div class="bl tt"><h4>Detalle y presupuesto</h4><div id="det"></div><div class="big"><span>Total a cobrar</span><b id="tt"></b></div><div class="l2" style="margin-top:12px"><span id="pel">Presupuesto estimado</span><span id="tp"></span></div><div class="cmp"><i id="cmp"></i></div><div class="note" id="cmn"></div><button class="add" id="pfix" style="margin-top:10px"></button></div>'+
  '<div class="bl"><h4>Historial del dueño con este vehículo</h4><div id="hh"></div></div><button class="del" id="del">Eliminar vehículo</button></div>'}
 function head(){var r=rec();if(!r||!$('mt'))return;$('mt').textContent=r.modelo||'Nuevo vehículo';$('mp').textContent=(r.patente||'S/PATENTE').toUpperCase()}
-function det(r){function ln(g,t){return(g||[]).filter(function(i){return i.d||+i.c}).map(function(i){var dn=t==='r'&&i.dueno;return'<div class="l2'+(dn?' no':'')+'"><span>'+esc(i.d||'Sin descripción')+(dn?' · lo trajo el dueño, no se cobra':'')+'</span><span>'+money(+i.c||0)+'</span></div>'}).join('')}
- function gr(t,g,k){var rw=ln(g,k);return rw?'<div class="gt"><b>'+t+'</b><span>'+money(k==='r'?sum(g.filter(function(i){return !i.dueno})):sum(g))+'</span></div>'+rw:''}
- var h=gr('Reparaciones pendientes',r.f,'f')+gr('Reparaciones adicionales',r.a,'a')+gr('Repuestos comprados',r.r,'r');if(+r.mo)h+='<div class="gt"><b>Mano de obra</b><span>'+money(+r.mo)+'</span></div>';
+function det(r){function ln(g,t){return(g||[]).filter(function(i){return i.d||+i.c}).map(function(i){var dn=t==='r'&&i.dueno,nh=t==='a'&&i.hace===false;return'<div class="l2'+(dn||nh?' no':'')+'"><span>'+esc(i.d||'Sin descripción')+(dn?' · lo trajo el dueño, no se cobra':'')+(nh?' · no se hace':'')+'</span><span>'+money(+i.c||0)+'</span></div>'}).join('')}
+ function gr(t,g,k){var rw=ln(g,k);return rw?'<div class="gt"><b>'+t+'</b><span>'+money(k==='r'?sum(g.filter(function(i){return !i.dueno})):k==='a'?sum(g.filter(function(i){return i.hace!==false})):sum(g))+'</span></div>'+rw:''}
+ var m=manoObra(r),h=gr('Reparaciones pendientes',r.f,'f')+gr('Reparaciones adicionales',r.a,'a')+(m?'<div class="gt mo2"><b>Mano de obra (pendientes + adicionales)</b><span>'+money(m)+'</span></div>':'')+gr('Repuestos comprados',r.r,'r');
  return h||'<p class="note" style="margin:0 0 6px">Todavía no cargaste nada. Cada reparación, falla o repuesto va a aparecer acá con su precio.</p>'}
 function updTot(init){var r=rec();if(!r||!$('tt'))return;
  var v={tt:tot(r)},t=v.tt,pm=r.presFijo?(+r.presMonto||0):t;v.tp=pm;$('det').innerHTML=det(r);
