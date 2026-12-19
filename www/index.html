@@ -62,7 +62,7 @@ h1{font:700 clamp(46px,7vw,84px)/.88 var(--hd);text-transform:uppercase;letter-s
 h2{font:600 24px/1 var(--hd);margin:0 0 14px;letter-spacing:.02em}
 .row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:0;border:0;border-top:1px solid var(--bd);padding:11px 0;min-height:56px}
 .row:hover{background:rgba(255,106,26,.06)}
-.row .vi{width:56px;color:var(--or)}
+.row .vi{width:56px;color:var(--c,var(--or))}
 .row b{font:600 21px/1 var(--hd);display:block}.row small{color:var(--mu)}
 .mu{color:var(--mu)}
 .mny,.mo,.plate{font-family:var(--mo)}
@@ -77,25 +77,25 @@ h2{font:600 24px/1 var(--hd);margin:0 0 14px;letter-spacing:.02em}
 .chip{display:flex;align-items:center;gap:7px;min-height:42px;background:var(--p);border:1px solid var(--bd);padding:0 14px;color:var(--mu);font:600 17px var(--hd);white-space:nowrap;border-radius:3px}
 .chip .vi{width:30px;height:15px}
 .chip:hover{color:var(--tx);border-color:#4a4f56;transform:translateY(-1px)}
-.chip.on{color:var(--or);border-color:var(--or);background:rgba(255,106,26,.1)}
+.chip.on{color:var(--c,var(--or));border-color:var(--c,var(--or));background:color-mix(in srgb,var(--c,var(--or)) 12%,transparent)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .car{display:block;text-align:left;width:100%;border-radius:0;color:inherit;transition:transform .3s,border-color .3s,box-shadow .3s}
 .car:nth-child(3n+2){margin-top:0}
-.car:hover{transform:translateY(-6px);border-color:rgba(255,106,26,.6);box-shadow:0 18px 34px rgba(0,0,0,.5),0 0 34px rgba(255,106,26,.14)}
-.car:hover:after{border-color:var(--bg) var(--bg) var(--or) var(--or)}
+.car:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 75%,transparent);box-shadow:0 18px 34px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--c) 20%,transparent)}
+.car:hover:after{border-color:var(--bg) var(--bg) var(--c) var(--c)}
 .car:hover .vi{transform:translateX(10px)}
-.car.listo{border-color:rgba(61,220,132,.4)}
+.car{border-color:color-mix(in srgb,var(--c) 42%,var(--bd))}.car:after{border-color:var(--bg) var(--bg) color-mix(in srgb,var(--c) 42%,var(--bd)) color-mix(in srgb,var(--c) 42%,var(--bd))}
 .car.listo:hover{border-color:rgba(61,220,132,.8);box-shadow:0 18px 34px rgba(0,0,0,.5),0 0 34px rgba(61,220,132,.16)}
 .ct{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.ct .vi{width:84px;height:42px;color:var(--or)}
+.ct .vi{width:84px;height:42px;color:var(--c)}
 .car.listo .ct .vi{color:var(--gr)}
 .car h3{font:600 28px/1 var(--hd);margin:12px 0 4px}
 .car p{margin:0;color:var(--mu);font-size:14px}
 .bar{height:10px;background:var(--p2);margin:14px 0 10px;overflow:hidden;-webkit-mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 12px);mask:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 12px)}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),#ffa05c);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bar i{display:block;height:100%;width:0;background:var(--c,var(--or));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
 .listo .bar i,.bar i.g{background:var(--gr)}
 .r3{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--mu)}
-.r3 b{font:600 19px var(--mo);color:var(--tx)}
+.r3 b{font:600 19px var(--mo);color:var(--c,var(--tx))}
 .empty{grid-column:1/-1;text-align:center;padding:56px 18px;color:var(--mu);border:1px dashed var(--bd)}
 .empty b{display:block;font:600 26px var(--hd);color:var(--tx)}
 /* modal */
@@ -106,13 +106,13 @@ h2{font:600 24px/1 var(--hd);margin:0 0 14px;letter-spacing:.02em}
 .dlg{position:relative;width:min(780px,calc(100% - 20px));max-height:calc(100% - 20px);overflow-y:auto;background:var(--bg);border:1px solid var(--bd);box-shadow:0 30px 80px rgba(0,0,0,.6);transform:scale(.9) translateY(18px);opacity:0;transition:transform .4s cubic-bezier(.2,.9,.3,1.15),opacity .3s}
 .open .dlg{transform:none;opacity:1}
 .mh{position:sticky;top:0;z-index:2;display:flex;gap:14px;align-items:center;padding:14px 18px;background:var(--p);border-bottom:1px solid var(--bd)}
-.mh .vi.big{width:92px;height:46px;color:var(--or);flex:none}
+.mh .vi.big{width:92px;height:46px;color:var(--c,var(--or));flex:none}
 .mh h2{font:700 32px/1 var(--hd);margin:6px 0 0}
 .mh>div{flex:1;min-width:0}
 .x{background:var(--p2);border:1px solid var(--bd);width:46px;height:46px;border-radius:3px;font-size:18px}
 .x:hover{border-color:var(--or);color:var(--or);transform:rotate(90deg)}
 .mb{padding:16px 18px 24px}
-.bl{background:var(--p);border:1px solid var(--bd);border-left:4px solid var(--or);padding:14px 16px;margin-bottom:14px}
+.bl{background:var(--p);border:1px solid var(--bd);border-left:4px solid var(--c,var(--or));padding:14px 16px;margin-bottom:14px}
 .bl h4{font:600 22px/1 var(--hd);margin:0 0 12px}
 .fl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 label.l{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
@@ -281,7 +281,7 @@ label.l{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
 <script>
 var K1='taller_v1',K2='taller_gastos_v1',K3='taller_asist_v1',V=[],G=[],A={emp:['Empleado 1','Empleado 2'],log:[]},view='panel',fe='all',ft='all',cur=null,last={},edG=null,gcat='herr',pend={},prevF=null;
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-var ST={espera:['En espera','#e8b04a'],rep:['En reparación','#ff6a1a'],listo:['Listo','#3ddc84'],ent:['Entregado','#8fa3b8']},EK=['espera','rep','listo','ent'];
+var ST={espera:['En espera','#f5c542'],rep:['En reparación','#ff6a1a'],listo:['Listo','#3ddc84'],ent:['Entregado','#9aa0a8']},EK=['espera','rep','listo','ent'];
 var TP={auto:'Auto',camioneta:'Camioneta',moto:'Moto',camion:'Camión',utilitario:'Utilitario',otro:'Otro'};
 var CT={herr:['Herramientas','#ff6a1a'],mob:['Mobiliario','#e8b04a'],pint:['Materiales de pintura','#3ddc84'],maq:['Maquinaria','#8fa3b8'],otros:['Otros','#cfc9bb']};
 function ld(k,d){try{var x=JSON.parse(localStorage.getItem(k));return x==null?d:x}catch(e){return d}}
@@ -319,7 +319,7 @@ function rPanel(){
 }
 /* vehículos */
 function chipsV(){
- $('fe').innerHTML=[['all','Todos']].concat(EK.map(function(k){return[k,ST[k][0]]})).map(function(c){return'<button class="chip'+(fe===c[0]?' on':'')+'" data-fe="'+c[0]+'">'+c[1]+'</button>'}).join('');
+ $('fe').innerHTML=[['all','Todos']].concat(EK.map(function(k){return[k,ST[k][0]]})).map(function(c){return'<button class="chip'+(fe===c[0]?' on':'')+'" style="--c:'+(ST[c[0]]?ST[c[0]][1]:'var(--or)')+'" data-fe="'+c[0]+'">'+c[1]+'</button>'}).join('');
  $('ft').innerHTML='<button class="chip'+(ft==='all'?' on':'')+'" data-ft="all">Todos los tipos</button>'+Object.keys(TP).map(function(k){return'<button class="chip'+(ft===k?' on':'')+'" data-ft="'+k+'">'+ico(k)+TP[k]+'</button>'}).join('');
 }
 function card(r,n,an){var s=ST[r.estado],p=prog(r);
@@ -362,7 +362,7 @@ function updTot(init){var r=rec();if(!r||!$('tt'))return;
 function hist(){var r=rec(),el=$('hh');if(!el)return;var n=r.dueno.trim().toLowerCase(),m=r.modelo.trim().toLowerCase(),pa=r.patente.trim().toLowerCase();
  var o=V.filter(function(x){return n&&x.id!==r.id&&x.dueno.trim().toLowerCase()===n&&((pa&&x.patente.trim().toLowerCase()===pa)||(m&&x.modelo.trim().toLowerCase()===m))}).sort(function(a,b){return(b.recibido||'')>(a.recibido||'')?1:-1});
  el.innerHTML=o.length?'<div class="tl">'+o.map(function(x){return'<div><b>'+esc(x.modelo||'Vehículo')+'</b> · <span class="mo">'+money(tot(x))+'</span> · '+ST[x.estado][0]+'<small>Recibido '+fdt(x.recibido)+' · entregado '+fdt(x.entregado)+'</small></div>'}).join('')+'</div>':'<p class="note" style="margin:0">'+(n?'Es la primera vez que este dueño trae este vehículo.':'Cargá el dueño y el modelo o la patente para ver las visitas anteriores.')+'</p>';}
-function openV(id){cur=id;prevF=document.activeElement;var r=rec();$('dlg').innerHTML=vHTML(r);head();updTot(1);hist();$('mod').classList.add('open');document.body.classList.add('lock');setTimeout(function(){$('cl').focus()},60)}
+function openV(id){cur=id;prevF=document.activeElement;var r=rec();$('dlg').innerHTML=vHTML(r);$('dlg').style.setProperty('--c',ST[r.estado][1]);head();updTot(1);hist();$('mod').classList.add('open');document.body.classList.add('lock');setTimeout(function(){$('cl').focus()},60)}
 function closeV(){$('mod').classList.remove('open');document.body.classList.remove('lock');cur=null;if(prevF&&prevF.focus)prevF.focus()}
 function refresh(){rPanel();if(view==='veh')rVeh(0)}
 function nuevo(){var r={id:Date.now(),estado:'espera',tipo:'auto',dueno:'',tel:'',modelo:'',patente:'',recibido:nowL(),entregado:'',presFecha:'',presMonto:0,mo:0,f:[],a:[],r:[]};V.unshift(r);sv(K1,V);refresh();openV(r.id)}
@@ -372,7 +372,7 @@ $('dlg').addEventListener('input',function(e){var t=e.target,r=rec();if(!r)retur
  sv(K1,V);updTot();refresh()});
 $('dlg').addEventListener('click',function(e){var b=e.target.closest('button'),r=rec();if(!b||!r)return;var d=b.dataset;
  if(b.id==='cl')return closeV();if(b.id==='pfix'){if(r.presFijo){r.presFijo=false}else{r.presFijo=true;r.presMonto=tot(r);r.presFecha=new Date().toISOString().slice(0,10)}sv(K1,V);updTot();return}
- if(d.est){r.estado=d.est;var s=$('est');s.style.setProperty('--i',EK.indexOf(d.est));s.style.setProperty('--c',ST[d.est][1]);s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
+ if(d.est){r.estado=d.est;var s=$('est');s.style.setProperty('--i',EK.indexOf(d.est));s.style.setProperty('--c',ST[d.est][1]);$('dlg').style.setProperty('--c',ST[d.est][1]);s.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
   if(d.est==='ent'&&!r.entregado){r.entregado=nowL();$('dlg').querySelector('[data-p=entregado]').value=r.entregado}sv(K1,V);refresh()}
  else if(d.tipo){r.tipo=d.tipo;$('dlg').querySelectorAll('[data-tipo]').forEach(function(x){x.classList.toggle('on',x===b)});$('mi').firstElementChild.setAttribute('href','#t-'+d.tipo);sv(K1,V);refresh()}
  else if(d.add){r[d.add].push({d:'',c:0});sv(K1,V);$('rw'+d.add).innerHTML=rows(d.add);updTot();refresh()}
